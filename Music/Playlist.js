@@ -12,8 +12,14 @@
 const PLAYLIST = [
   {
     id: 1,
-    title: "I'ma Bring (Slowed)",
-    artist: "zardy",
-    url: "https://zzz.is-a.dev/audios/Bring.mp3"
+    title: "we fell in love in october",
+    artist: "girl in red",
+    url: "https://zzz.is-a.dev/audios/in-love.mp3"
+  },
+  {
+    id: 2,
+    title: "welcome and goodbye",
+    artist: "Dream, Ivory",
+    url: "https://zzz.is-a.dev/audios/Dream.mp3"
   }
 ];
