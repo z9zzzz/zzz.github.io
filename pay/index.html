@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080909">
+  <meta name="description" content="A live TON wallet card for @yyeeye.">
+  <title>- YYeeYe</title>
+  <link rel="icon" href="assets/gram-gem.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="config.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <div class="aero-background" id="aeroRoot" aria-hidden="true"></div>
+  <div class="background-shade" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Yyeeye wallet home">
+      <span class="wordmark-gem"><img src="assets/gram-gem.png" alt="" width="25" height="25"></span>
+      <span class="wordmark-name">Y Y E E Y E <i>/</i> TON</span>
+    </a>
+    <div class="network-status"><span class="status-dot" aria-hidden="true"></span><span>TON NETWORK</span></div>
+  </header>
+
+  <main id="top" class="page-main">
+    <section class="wallet-stage" aria-label="Yyeeye TON wallet card">
+      <div class="wallet-stack">
+        <div class="card-scene" id="cardScene">
+          <div class="card-flip" id="cardFlip">
+            <article class="wallet-card wallet-front" id="walletFront" dir="ltr" role="group" aria-label="TON wallet card">
+	              <div class="card-base" aria-hidden="true"></div>
+	              <svg class="symbol-pattern" viewBox="0 0 420 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	                <defs>
+	                  <filter id="cardSymbolColorFilter" color-interpolation-filters="sRGB">
+                    <feFlood flood-color="#0b0e0f"></feFlood>
+                    <feComposite in2="SourceGraphic" operator="in"></feComposite>
+                  </filter>
+                  <image id="cardRandomSymbol" x="0" y="0" width="100" height="100"></image>
+                  <g id="cardSymbolMark"><use href="#cardRandomSymbol" xlink:href="#cardRandomSymbol" transform="scale(0.25)"></use></g>
+                  <pattern id="cardSymbolPattern" patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse" width="420" height="56.82">
+                    <!-- Two staggered rows tile vertically into the dense diagonal lattice in the reference. -->
+                    <g opacity="0.18">
+                      <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(11.3 -1.1)"></use>
+                      <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(106.6 -1.1)"></use>
+                      <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(202 -1.1)"></use>
+                      <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(297.3 -1.1)"></use>
+                    </g>
+                    <g opacity="0.18">
+                      <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(59 27.3)"></use>
+                      <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(154.3 27.3)"></use>
+                      <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(249.6 27.3)"></use>
+                      <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(344.9 27.3)"></use>
+                    </g>
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="420" height="250" fill="url(#cardSymbolPattern)" filter="url(#cardSymbolColorFilter)"></rect>
+              </svg>
+              <div class="card-grain" aria-hidden="true"></div>
+              <div class="card-shine" aria-hidden="true"></div>
+
+	              <div class="balance layer">
+                <span class="gem"><img src="assets/blue-diamond.webp" alt="" draggable="false"></span>
+	                <span class="figure"><span id="balanceAmount">—</span><span class="unit">GRAM</span></span>
+	              </div>
+	              <div class="fiat layer" id="fiatAmount">$—</div>
+	
+	              <img class="sticker gift-bear" src="assets/gifts/green-bear.png" alt="" draggable="false" aria-hidden="true">
+	              <div class="name layer" id="walletUsername">@yyeeye</div>
+	              <div class="wallet-address layer" id="walletAddressLabel"></div>
+	              <img class="sticker gift-golden" src="assets/gifts/golden-character.png" alt="" draggable="false" aria-hidden="true">
+	              <img class="sticker gift-roman-helmet" src="assets/gifts/RomanHelmet.png" alt="" draggable="false" aria-hidden="true">
+
+	              <button class="chip" id="qrChip" type="button" aria-label="Show wallet QR code" aria-pressed="false" title="Show QR code">
+                <svg viewBox="0 0 50 38" aria-hidden="true">
+                  <g fill="none" stroke="currentColor" stroke-width="1.4">
+                    <rect x="16.44" y="10.44" width="6.87" height="6.87" rx="1.75"></rect>
+                    <rect x="26.69" y="10.44" width="6.87" height="6.87" rx="1.75"></rect>
+                    <rect x="16.44" y="20.69" width="6.87" height="6.87" rx="1.75"></rect>
+                  </g>
+                  <g fill="currentColor">
+                    <rect x="26.5" y="21" width="2.12" height="2.1" rx="0.45"></rect>
+                    <rect x="31.62" y="21" width="2.12" height="2.1" rx="0.45"></rect>
+                    <rect x="29.1" y="23.3" width="2.12" height="2.1" rx="0.45"></rect>
+                    <rect x="26.5" y="26.15" width="2.12" height="2.1" rx="0.45"></rect>
+                    <rect x="31.62" y="26.15" width="2.12" height="2.1" rx="0.45"></rect>
+                  </g>
+                </svg>
+              </button>
+            </article>
+
+            <article class="wallet-card wallet-back" id="walletBack" aria-label="Wallet transfer QR card">
+              <span class="back-topline"><span class="back-mark"><img src="assets/gram-gem.png" alt="" draggable="false"> TON TRANSFER</span><button class="back-index" id="backToFront" type="button" aria-label="Return to wallet card front">01 / 01</button></span>
+              <button class="qr-frame qr-copy" id="qrCopyButton" type="button" aria-label="Copy wallet address" title="Copy wallet address">
+                <span class="qr-window"><img class="wallet-qr" src="assets/wallet-qr.svg" alt="QR code for this wallet's TON transfer link" draggable="false"><span class="qr-gem"><img src="assets/gram-gem.png" alt="" draggable="false"></span></span>
+              </button>
+              <span class="back-details"><span id="backUsername">@yyeeye</span><span class="back-instruction">SCAN TO OPEN IN TON WALLET</span></span>
+            </article>
+          </div>
+        </div>
+
+        <p class="card-hint" id="walletLiveStatus" role="status" aria-live="polite">Fetching live TON data…</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
