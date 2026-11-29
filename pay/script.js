@@ -27,6 +27,11 @@ const CARD_STAR_POSITIONS = [
   [76.7568, 12.7273], [91.3514, 21.8182], [89.1892, 50.9091], [78.9189, 60],
   [48.9189, 68.6364], [38.3784, 78.1818], [12.7027, 65.9091], [25.6757, 50.9091]
 ];
+const ADDRESS_SCRAMBLE_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const ADDRESS_SCRAMBLE_DURATION_MS = 800;
+const ADDRESS_SCRAMBLE_TICK_MS = 42;
+let walletAddressAnimationFrame = 0;
+let walletAddressAnimationToken = 0;
 
 function setRandomCardSymbol() {
   if (!cardSymbolImage || CARD_SYMBOLS.length === 0) return;
@@ -60,16 +65,82 @@ function mountCardStars() {
   shine.after(stars);
 }
 
-function setWalletAddressLabel() {
+function cancelWalletAddressAnimation() {
+  walletAddressAnimationToken += 1;
+  if (!walletAddressAnimationFrame) return;
+  window.cancelAnimationFrame(walletAddressAnimationFrame);
+  walletAddressAnimationFrame = 0;
+}
+
+function animateWalletAddress(characters) {
+  if (reducedMotion || characters.length === 0) return;
+
+  const token = walletAddressAnimationToken;
+  const startedAt = performance.now();
+  const update = (timestamp) => {
+    if (token !== walletAddressAnimationToken) return;
+
+    const elapsed = timestamp - startedAt;
+    const step = Math.floor(elapsed / ADDRESS_SCRAMBLE_TICK_MS);
+    characters.forEach((character) => {
+      if (elapsed >= character.settleAt) {
+        character.element.textContent = character.target;
+        character.element.classList.remove("is-scrambling");
+      } else if (step !== character.lastStep) {
+        character.lastStep = step;
+        character.element.textContent = ADDRESS_SCRAMBLE_CHARACTERS[
+          Math.floor(Math.random() * ADDRESS_SCRAMBLE_CHARACTERS.length)
+        ];
+      }
+    });
+
+    if (elapsed < ADDRESS_SCRAMBLE_DURATION_MS) {
+      walletAddressAnimationFrame = window.requestAnimationFrame(update);
+      return;
+    }
+
+    characters.forEach(({ element, target }) => {
+      element.textContent = target;
+      element.classList.remove("is-scrambling");
+    });
+    walletAddressAnimationFrame = 0;
+  };
+
+  walletAddressAnimationFrame = window.requestAnimationFrame(update);
+}
+
+function setWalletAddressLabel({ animate = false } = {}) {
   if (!walletAddressLabel) return;
 
+  cancelWalletAddressAnimation();
+  const shouldAnimate = animate && !reducedMotion;
+  const characters = [];
   const groups = WALLET.address.match(/.{1,4}/g) ?? [];
   const columns = [groups.slice(0, 6).join(" "), groups.slice(6).join(" ")];
   walletAddressLabel.replaceChildren(...columns.filter(Boolean).map((text) => {
     const column = document.createElement("span");
-    column.textContent = text;
+    for (const target of text) {
+      const character = document.createElement("span");
+      character.className = "wallet-address-character";
+      character.textContent = shouldAnimate && target !== " "
+        ? ADDRESS_SCRAMBLE_CHARACTERS[Math.floor(Math.random() * ADDRESS_SCRAMBLE_CHARACTERS.length)]
+        : target;
+
+      if (shouldAnimate && target !== " ") {
+        character.classList.add("is-scrambling");
+        characters.push({
+          element: character,
+          target,
+          settleAt: 300 + Math.random() * 480,
+          lastStep: 0
+        });
+      }
+      column.append(character);
+    }
     return column;
   }));
+
+  if (shouldAnimate) animateWalletAddress(characters);
 }
 
 function mountTopography() {
@@ -80,9 +151,11 @@ function mountTopography() {
 }
 
 function setFlipped(flipped) {
+  const wasFlipped = cardFlip.classList.contains("is-flipped");
   cardFlip.classList.toggle("is-flipped", flipped);
   qrChip.setAttribute("aria-pressed", String(flipped));
   qrChip.setAttribute("aria-label", flipped ? "Return to wallet card front" : "Show wallet QR code");
+  if (wasFlipped && !flipped) setWalletAddressLabel({ animate: true });
 }
 
 qrChip.addEventListener("click", (event) => {
@@ -312,7 +385,7 @@ function setupPointerFallback() {
 }
 
 setRandomCardSymbol();
-setWalletAddressLabel();
+setWalletAddressLabel({ animate: true });
 mountCardStars();
 setupCardTilt();
 setupPointerFallback();

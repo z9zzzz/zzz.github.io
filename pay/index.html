@@ -34,20 +34,20 @@
 	              <svg class="symbol-pattern" viewBox="0 0 420 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 	                <defs>
 	                  <filter id="cardSymbolColorFilter" color-interpolation-filters="sRGB">
-                    <feFlood flood-color="#0b0e0f"></feFlood>
+                    <feFlood flood-color="#515b5e"></feFlood>
                     <feComposite in2="SourceGraphic" operator="in"></feComposite>
                   </filter>
                   <image id="cardRandomSymbol" x="0" y="0" width="100" height="100"></image>
                   <g id="cardSymbolMark"><use href="#cardRandomSymbol" xlink:href="#cardRandomSymbol" transform="scale(0.25)"></use></g>
                   <pattern id="cardSymbolPattern" patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse" width="420" height="56.82">
                     <!-- Two staggered rows tile vertically into the dense diagonal lattice in the reference. -->
-                    <g opacity="0.18">
+                    <g opacity="0.24">
                       <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(11.3 -1.1)"></use>
                       <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(106.6 -1.1)"></use>
                       <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(202 -1.1)"></use>
                       <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(297.3 -1.1)"></use>
                     </g>
-                    <g opacity="0.18">
+                    <g opacity="0.24">
                       <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(59 27.3)"></use>
                       <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(154.3 27.3)"></use>
                       <use href="#cardSymbolMark" xlink:href="#cardSymbolMark" transform="translate(249.6 27.3)"></use>
@@ -58,15 +58,16 @@
                 <rect x="0" y="0" width="420" height="250" fill="url(#cardSymbolPattern)" filter="url(#cardSymbolColorFilter)"></rect>
               </svg>
               <div class="card-grain" aria-hidden="true"></div>
-              <div class="card-shine" aria-hidden="true"></div>
+	              <div class="card-shine" aria-hidden="true"></div>
 
-	              <div class="balance layer">
+		              <div class="balance layer">
                 <span class="gem"><img src="assets/blue-diamond.webp" alt="" draggable="false"></span>
-	                <span class="figure"><span id="balanceAmount">—</span><span class="unit">GRAM</span></span>
-	              </div>
-	              <div class="fiat layer" id="fiatAmount">$—</div>
-	
-	              <img class="sticker gift-bear" src="assets/gifts/green-bear.png" alt="" draggable="false" aria-hidden="true">
+		                <span class="figure"><span id="balanceAmount">—</span><span class="unit">GRAM</span></span>
+		              </div>
+              <img class="sticker gift-redo" src="assets/gifts/redo.png" alt="" draggable="false" aria-hidden="true">
+              <div class="fiat layer" id="fiatAmount">$—</div>
+		
+		              <img class="sticker gift-bear" src="assets/gifts/green-bear.png" alt="" draggable="false" aria-hidden="true">
 	              <div class="name layer" id="walletUsername">@yyeeye</div>
 	              <div class="wallet-address layer" id="walletAddressLabel"></div>
 	              <img class="sticker gift-golden" src="assets/gifts/golden-character.png" alt="" draggable="false" aria-hidden="true">

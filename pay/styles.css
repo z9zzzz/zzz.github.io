@@ -157,12 +157,12 @@ body.topography-fallback .aero-background::before {
   isolation: isolate;
   --u: calc(100cqw / 370);
   color: #ffffff;
-  background: rgb(31, 36, 38);
+  background: rgb(1, 1, 1);
   box-shadow: 0 10px 26px -14px rgba(3, 6, 7, .6);
   text-align: left;
   --tx: 0;
   --ty: 0;
-  --shine: 54 60 62;
+  --shine: 24 25 26;
   --shine-center-x: 50%;
   --shine-center-y: 50%;
   transform-style: preserve-3d;
@@ -185,7 +185,7 @@ body.topography-fallback .aero-background::before {
   border-radius: inherit;
   pointer-events: none;
 }
-.card-base { z-index: -2; background: rgb(31, 36, 38); }
+.card-base { z-index: -2; background: rgb(1, 1, 1); }
 .symbol-pattern { z-index: -1; display: block; }
 .card-grain {
   z-index: 1;
@@ -238,7 +238,24 @@ body.topography-fallback .aero-background::before {
 .gem { width: 8.1cqw; height: 8.1cqw; max-width: 30px; max-height: 30px; display: grid; place-items: center; flex: 0 0 auto; }
 .gem img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .figure { display: flex; align-items: baseline; gap: 4px; color: #fff; font-family: var(--font-rounded); font-size: 6.5cqw; font-weight: 550; letter-spacing: -.045em; line-height: 1; text-shadow: 0 1px 6px rgba(0, 0, 0, .17); }
-.unit { color: #b8bfc1; font-size: .57em; font-weight: 450; letter-spacing: .015em; }
+.unit {
+  color: #b8bfc1;
+  font-size: .57em;
+  font-weight: 450;
+  letter-spacing: .015em;
+}
+.gift-redo {
+  position: absolute;
+  z-index: 7;
+  left: 35%;
+  top: 20%;
+  width: 50%;
+  height: 35%;
+  transform: translate(-50%, -50%) rotate(8deg);
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
 .fiat { --p: 4; top: 51.5%; left: 6.4%; color: #b8bfc1; font: 2.9cqw/1.1 var(--font-rounded); letter-spacing: .01em; }
 .name { --p: 4; left: 6.4%; bottom: 7.7%; color: #fff; font: 600 3.6cqw/1.1 var(--font-rounded); letter-spacing: .01em; text-shadow: 0 1px 4px rgba(0, 0, 0, .24); }
 .wallet-address {
@@ -259,15 +276,17 @@ body.topography-fallback .aero-background::before {
   user-select: none;
 }
 .wallet-address > span { display: block; }
+.wallet-address-character { transition: opacity 120ms ease-out; }
+.wallet-address-character.is-scrambling { opacity: .35; }
 .sticker { position: absolute; z-index: 5; object-fit: contain; pointer-events: none; user-select: none; translate: calc(var(--tx) * 2px) calc(var(--ty) * 2px); filter: none; }
 .gift-bear { left: 66.93%; top: 74.2%; width: 23.1%; height: 37.83%; transform: translate(-50%, -50%); }
 .gift-golden { left: 42.86%; top: 67.59%; width: 18.85%; height: 30.87%; transform: translate(-50%, -50%); }
 .gift-roman-helmet {
-    left: 57.9%;
-    top: 34%;
-    width: 30.1%;
-    height: 37.83%;
-    transform: translate(-50%, -50%) rotate(8deg);
+  left: 57.9%;
+  top: 34%;
+  width: 30.1%;
+  height: 37.83%;
+  transform: translate(-50%, -50%) rotate(8deg);
 }
 .chip {
   position: absolute;
