@@ -1,6 +1,7 @@
 import React, { createElement } from "react";
 import { createRoot } from "react-dom/client";
 import Topography from "./vendor/Topography.jsx";
+import { TonConnectUI, THEME, toUserFriendlyAddress } from "@tonconnect/ui";
 
 const CONFIG = window.PAY_CONFIG;
 if (!CONFIG) throw new Error("PAY_CONFIG is missing. Check that config.js loads before assets/app.js.");
@@ -19,6 +20,8 @@ const cardFlip = $("#cardFlip");
 const qrChip = $("#qrChip");
 const walletBack = $("#walletBack");
 const qrCopyButton = $("#qrCopyButton");
+const walletConnectButton = $("#walletConnectButton");
+const walletConnectLabel = $("#walletConnectLabel");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const CARD_STAR_POSITIONS = [
   [23.5459, 21.3636], [84.4865, 70.9091], [8.03243, 10], [67.3135, 88.6364],
@@ -368,6 +371,94 @@ async function loadLiveWalletData() {
   }
 }
 
+function setupWalletConnection() {
+  if (!walletConnectButton || !walletConnectLabel) return;
+
+  const tonConnectUI = new TonConnectUI({
+    manifestUrl: CONFIG.walletConnect?.manifestUrl || new URL("tonconnect-manifest.json", document.baseURI).toString(),
+    language: "en",
+    analytics: { mode: "off" },
+    uiPreferences: {
+      theme: THEME.DARK,
+      borderRadius: "m",
+      colorsSet: {
+        [THEME.DARK]: {
+          connectButton: { background: "#15201b", foreground: "#edf5ef" },
+          accent: "#9ce1bf",
+          background: {
+            primary: "#0b100e",
+            secondary: "#131916",
+            segment: "#1a211e",
+            tint: "#222a27",
+            qr: "#ffffff"
+          },
+          text: { primary: "#f0f3ef", secondary: "#a2aaa5" }
+        }
+      }
+    }
+  });
+  tonConnectUI.setConnectionNetwork("-239");
+
+  const renderWalletState = (wallet) => {
+    const rawAddress = wallet?.account?.address;
+    const connected = typeof rawAddress === "string" && rawAddress.length > 0;
+    if (!connected) {
+      walletConnectButton.classList.remove("is-connected");
+      walletConnectLabel.textContent = "Connect Wallet";
+      walletConnectButton.setAttribute("aria-label", "Connect TON wallet");
+      walletConnectButton.title = "Connect a TON wallet";
+      return;
+    }
+
+    let address = rawAddress;
+    try {
+      address = toUserFriendlyAddress(rawAddress);
+    } catch (error) {
+      console.warn("Could not format the connected wallet address:", error);
+    }
+    const shortAddress = address.length > 12
+      ? `${address.slice(0, 5)}…${address.slice(-4)}`
+      : address;
+
+    walletConnectButton.classList.add("is-connected");
+    walletConnectLabel.textContent = shortAddress;
+    walletConnectButton.setAttribute("aria-label", `Connected wallet ${shortAddress}. Open wallet options.`);
+    walletConnectButton.title = "Wallet connected. Open wallet options or disconnect.";
+  };
+
+  tonConnectUI.onStatusChange(renderWalletState, (error) => {
+    console.warn("TON Connect reported a wallet connection error:", error);
+    walletConnectButton.dataset.connectionError = "true";
+    walletConnectButton.title = "Wallet connection failed. Click to try again.";
+  });
+  tonConnectUI.connectionRestored
+    .then(() => renderWalletState(tonConnectUI.wallet))
+    .catch((error) => console.warn("Could not restore the TON wallet connection:", error));
+
+  walletConnectButton.addEventListener("click", async () => {
+    walletConnectButton.dataset.connectionError = "false";
+    try {
+      await tonConnectUI.openModal();
+    } catch (error) {
+      console.warn("Could not open the TON wallet picker:", error);
+      walletConnectButton.dataset.connectionError = "true";
+      walletConnectButton.title = "Could not open wallet options. Please try again.";
+    }
+  });
+
+  walletConnectButton.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = walletConnectButton.getBoundingClientRect();
+    walletConnectButton.style.setProperty("--glow-x", `${event.clientX - bounds.left}px`);
+    walletConnectButton.style.setProperty("--glow-y", `${event.clientY - bounds.top}px`);
+  }, { passive: true });
+
+  walletConnectButton.addEventListener("pointerleave", () => {
+    walletConnectButton.style.setProperty("--glow-x", "50%");
+    walletConnectButton.style.setProperty("--glow-y", "50%");
+  }, { passive: true });
+}
+
 function setupPointerFallback() {
   let frame = 0;
   let pointerX = 0;
@@ -389,5 +480,6 @@ setWalletAddressLabel({ animate: true });
 mountCardStars();
 setupCardTilt();
 setupPointerFallback();
+setupWalletConnection();
 mountTopography();
 loadLiveWalletData();

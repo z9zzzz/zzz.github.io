@@ -3,6 +3,10 @@
  * Wallet balances and USD values are fetched live on each page load; no balance snapshot is stored here.
  */
 window.PAY_CONFIG = {
+  walletConnect: {
+    manifestUrl: "https://zzz.is-a.dev/pay/tonconnect-manifest.json"
+  },
+
   wallet: {
     username: "@yyeeye",
     address: "UQAeulQYSG_O35HOMKhZ1BZkKifwgwo1OptTcIW8NkE3O7r4",
